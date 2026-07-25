@@ -1,3 +1,13 @@
+import CourseGrid from '../components/course/CourseGrid';
+import {coursesMock} from '../data/coursesMock';
+
 export default function CoursesPage() {
-  return <h2 className="p-6 text-xl font-semibold">Courses Page</h2>;
+  return (
+    <div className='mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8'>
+      <h1 className='mb-6 text-2xl font-bold text-slate-800'>
+        Courses
+      </h1>
+      <CourseGrid courses={coursesMock} />
+    </div>
+  )
 }

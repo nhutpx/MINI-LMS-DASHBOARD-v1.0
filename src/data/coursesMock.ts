@@ -1,0 +1,84 @@
+import type {Course} from '../types/course';
+
+export const coursesMock: Course[] = [
+    {
+    id: '1',
+    title: 'Introduction to TypeScript',
+    category: 'Programming',
+    instructor: 'John Doe',
+    thumbnail: 'https://cdn-media-0.freecodecamp.org/2022/03/photo-1619410283995-43d9134e7656.jpeg',
+    price: 49.99,
+    rating: 4.5,
+    studentscount: 1200,
+    Level: 'Beginner',
+    description: 'Learn the basics of TypeScript, a powerful typed superset of JavaScript that compiles to plain JavaScript.',
+    duration: '6 weeks'
+},
+{
+    id: '2',
+    title: 'Advanced React Patterns',
+    category: 'Web Development',
+    instructor: 'Jane Smith',
+    thumbnail: 'https://miro.medium.com/v2/resize:fit:1400/0*J2rck5SCjeNxAwjY',
+    price: 79.99,
+    rating: 4.8,
+    studentscount: 800,
+    Level: 'Advanced',
+    description: 'Master advanced patterns in React to build scalable and maintainable applications.',
+    duration: '2 months'
+
+},
+{
+    id: '3',
+    title: 'javaScript for Beginners',
+    category: 'Programming',
+    instructor: 'Alice Johnson',
+    thumbnail: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQciSnVmCpOOTAbuxSY4abemCYNuM8q49eTtFEp0Km2qEEJpj0EOMyU4KN&s=10',
+    price: 49.99,
+    rating: 4.6,
+    studentscount: 1560,
+    Level: 'Beginner',
+    description: 'Start your journey into programming with this comprehensive JavaScript course for beginners.',
+    duration: '8 weeks'
+},
+{
+    id: '4',
+    title: 'Front-End Web Development with React',
+    category: 'Web Development',
+    instructor: 'Michael Brown',
+    thumbnail: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHc9a1bKQIPP6EmKvZof_LTqZpWx1GTij0OxrhZ-Ezp9ovL9OybJ4m1Rc&s=10',
+    price: 159.99,
+    rating: 4.7,
+    studentscount: 950,
+    Level: 'Intermediate',
+    description: 'Learn how to build dynamic and responsive web applications using React, one of the most popular front-end libraries.',
+    duration: '5 months'
+},
+{
+    id: '5',
+    title: 'Back-End Development with Node.js',
+    category: 'Web Development',
+    instructor: 'Emily Davis',
+    thumbnail: 'https://cdn4.vieclam24h.vn/Backend_la_gi_5_1_755e5b5533.jpeg',
+    price: 299.99,
+    rating: 4.9,
+    studentscount: 1100,
+    Level: 'Advanced',
+    description: 'Dive into back-end development with Node.js and learn how to build scalable server-side applications.',
+    duration: '4 months'
+},
+{
+    id: '6',
+    title: 'Full-Stack Web Development Bootcamp',
+    category: 'Web Development',
+    instructor: 'David Wilson',
+    thumbnail: 'https://cdn2.fptshop.com.vn/unsafe/Uploads/images/tin-tuc/166182/Originals/full-stack-la-gi-4.jpeg',
+    price: 399.99,
+    rating: 4.8,
+    studentscount: 1500,
+    Level: 'Intermediate',
+    description: 'Become a full-stack web developer by learning both front-end and back-end technologies in this comprehensive bootcamp.',
+    duration: '8 months'
+},
+]
+
