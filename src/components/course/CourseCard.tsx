@@ -8,7 +8,7 @@ interface CourseCardProps {
 
 export default function CourseCard({ course }: CourseCardProps) {
     const { id, title, category, instructor,
-        thumbnail, price, rating, Level } = course;
+        thumbnail, price, rating, level } = course;
 
     return (
         <Link
@@ -38,7 +38,7 @@ export default function CourseCard({ course }: CourseCardProps) {
                     </div>
                     <span className='flex gap-1 items-center text-sm rounded-full bg-slate-100 px-2 py-1 text-slate-600'>
                         <Icon name='tag'/>
-                        {Level}
+                        {level}
                     </span>
                 </div>
 

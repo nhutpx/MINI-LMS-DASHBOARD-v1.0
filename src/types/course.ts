@@ -6,8 +6,8 @@ export interface Course {
     thumbnail: string
     price: number
     rating: number
-    studentscount: number
-    Level: 'Beginner' | 'Intermediate' | 'Advanced'
+    studentsCount: number
+    level: 'Beginner' | 'Intermediate' | 'Advanced'
     description: string
     duration: string
 }
