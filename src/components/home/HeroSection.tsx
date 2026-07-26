@@ -7,7 +7,8 @@ export default function HeroSection() {
     return (
         <section className="flex flex-col items-center px-6 py-5 mb-5 text-center">
             {/* Badge nhỏ phía trên tiêu đề */}
-            <span className="mb-6 inline-flex items-center gap-1 rounded-full bg-indigo-50 px-4 py-1.5 text-sm font-medium text-indigo-600">
+            <span className="mb-6 inline-flex items-center gap-1 rounded-full
+             bg-indigo-50 px-4 py-1.5 text-sm font-medium text-indigo-600">
                 <span className="h-1.5 w-1.5 rounded-full bg-indigo-600" />
                 New courses available
             </span>
@@ -26,14 +27,16 @@ export default function HeroSection() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                     to="/courses"
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 font-medium text-white transition hover:bg-indigo-700"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg
+                     bg-indigo-600 px-6 py-3 font-medium text-white transition hover:bg-indigo-700"
                 >
                     Browse Courses
                     <Icon name="arrow-right" size={18} color="#ffffff" />
                 </Link>
                 <Link
                     to="/login"
-                    className="inline-flex items-center justify-center rounded-lg border border-gray-300 px-6 py-3 font-medium text-gray-700 transition hover:bg-gray-50"
+                    className="inline-flex items-center justify-center rounded-lg border
+                     border-gray-300 px-6 py-3 font-medium text-gray-700 transition hover:bg-gray-50"
                 >
                     Start Free Trial
                 </Link>
