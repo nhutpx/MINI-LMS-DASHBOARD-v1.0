@@ -1,9 +1,11 @@
-import { coursesMock, enrolledCourseIds } from "../../data/coursesMock";
+import { useAppSelector } from "../../hooks/reduxHooks";
 import CourseGrid from "../../components/course/CourseGrid";
 
 
 export default function MyCoursesPage() {
-  const myCourses=coursesMock.filter((course)=>
+  const courses = useAppSelector((state) => state.courses.items)
+  const enrolledCourseIds= useAppSelector((state)=>state.courses.enrolleIds)
+  const myCourses=courses.filter((course)=>
     enrolledCourseIds.includes(course.id))
 
   return (

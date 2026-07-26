@@ -17,8 +17,3 @@ export interface User {
   name: string
   email: string
 }
-
-interface AuthState {
-  isLoggedIn: boolean
-  user: User | null
-}

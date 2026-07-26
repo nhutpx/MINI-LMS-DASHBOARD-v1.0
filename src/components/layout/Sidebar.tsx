@@ -1,18 +1,22 @@
 import { NavLink } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
+import { useAppDispatch, useAppSelector } from "../../hooks/reduxHooks";
+import { logout } from "../../features/auth/authSlice";
 import Icon from "../atooms/Icons";
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${isActive ? 'bg-brand-50 text-brand-600' : 'text-slate-600 hover:bg-slate-50'
+    `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors 
+        ${isActive ? 'bg-brand-50 text-brand-600'
+        : 'text-slate-600 hover:bg-slate-50'
     }`
 
 export default function Sidebar() {
-    const { user, logout } = useAuth()
+    const user=useAppSelector((state)=>state.auth.user)
+     const dispatch = useAppDispatch()
     const navigate = useNavigate()
 
     const handlelogout = () => {
-        logout()
+        dispatch(logout())
         navigate('/login')
     }
 
@@ -38,7 +42,7 @@ export default function Sidebar() {
                         <Icon name="user-graduate" />My Courses
                     </NavLink>
 
-                    <NavLink to='/favorites' className={linkClass}>
+                    <NavLink to='/dashboard/favorites' className={linkClass}>
                         <Icon name="heart" color="red" size={20} />Favorites
                     </NavLink>
                 </nav>
@@ -47,7 +51,7 @@ export default function Sidebar() {
             <button
                 onClick={handlelogout}
                 className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-red-500 hover:bg-red-50">
-                <Icon name="logout"/> Đăng xuất
+                <Icon name="logout" /> Đăng xuất
             </button>
         </aside>
     )

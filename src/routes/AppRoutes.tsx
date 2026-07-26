@@ -10,6 +10,7 @@ import NotFoundPage from "../pages/NotFoundPage";
 import CourseDetailPage from "../pages/CourseDetailPage";
 import MyCoursesPage from "../pages/dashboard/MyCoursesPage";
 import PrivateRoute from "../common/PrivateRoute";
+import FavoritePage from "../pages/FavoritePage";
 
 export default function AppRoutes() {
     return (
@@ -25,6 +26,7 @@ export default function AppRoutes() {
                 <Route path="/dashboard" element={<DashboardLayout />}>
                     <Route index element={<DashboardPage />} />
                     <Route path="my-courses" element={<MyCoursesPage />} />
+                    <Route path="favorites" element={<FavoritePage/>}/>
                 </Route>
             </Route>
 

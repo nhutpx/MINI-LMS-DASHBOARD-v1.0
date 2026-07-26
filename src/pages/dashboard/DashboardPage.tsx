@@ -1,9 +1,7 @@
 import { coursesMock,enrolledCourseIds } from "../../data/coursesMock"
-import { useAuth } from "../../context/AuthContext"
 
 
 export default function DashboardPage() {
-  const { user } = useAuth()
   const myCourses = coursesMock.filter((course) => enrolledCourseIds.includes(course.id))
 
   const totalCourse = myCourses.length
@@ -20,7 +18,7 @@ export default function DashboardPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-slate-800">Welcome back, {user?.name}!</h1>
+      <h1 className="text-2xl font-bold text-slate-800">Welcome back</h1>
       <p className="mt-1 text-slate-500">
         This is an overview of your learning process.
       </p>

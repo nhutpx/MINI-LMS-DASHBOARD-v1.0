@@ -1,11 +1,12 @@
 import { useParams } from "react-router-dom";
 import { Link } from "react-router-dom";
-import { coursesMock } from '../data/coursesMock'
+import { useAppSelector } from '../hooks/reduxHooks';
 import CourseDetailInfo from "../components/course/CourseDetailInfo";
 
 export default function CourseDetailPage() {
+  const courses = useAppSelector((state) => state.courses.items)
   const { id } = useParams<{ id: string }>();
-  const course = coursesMock.find(course => course.id === id);
+  const course = courses.find(course => course.id === id);
   if (!course) {
     return (
       <div className='flex min-h-[70vh] flex-col items-center 
