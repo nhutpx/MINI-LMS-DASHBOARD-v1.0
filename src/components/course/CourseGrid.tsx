@@ -9,7 +9,7 @@ interface CourseGridProps {
 export default function CourseGrid({ courses, emptyMessage }: CourseGridProps) {
     if (courses.length === 0) {
         return (
-            <p className="py-6 text-center text-slate-500">{emptyMessage='No courses registered.'}</p>
+            <p className="py-6 text-center text-slate-500">{emptyMessage}</p>
         );
 
     }

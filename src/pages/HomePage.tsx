@@ -1,8 +1,9 @@
-import {coursesMock} from '../data/coursesMock';
+import { useAppSelector } from '../hooks/reduxHooks';
 import CourseGrid from '../components/course/CourseGrid';
 
 export default function HomePage() {
-  const ppopularCourses = coursesMock.slice(0, 3);
+  const courses = useAppSelector((state) => state.courses.items)
+  const ppopularCourses = courses.slice(0, 3);
   return (
     <div className='mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8'>
       <section className='mb-10 text-center'>

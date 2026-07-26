@@ -7,10 +7,11 @@ import { GiDuration } from "react-icons/gi";
 import { CiHeart } from "react-icons/ci";
 import { MdDashboardCustomize } from "react-icons/md";
 import { IoIosLogOut } from "react-icons/io";
+import { FaHeart } from "react-icons/fa";
 
 interface IconProps {
   name: 'star' | 'tag' | 'user' | 'user-graduate' | 'duration' 
-  | 'heart'|'dashboard'|'logout';
+  | 'heart'|'dashboard'|'logout'|'heart-fill';
   size?: number;
   color?: string;
 
@@ -25,6 +26,7 @@ const ICONS: Record<IconProps["name"], IconType> = {
   heart: CiHeart,
   dashboard:MdDashboardCustomize,
   logout:IoIosLogOut,
+  'heart-fill':FaHeart,
 };
 
 export default function Icon({ name, size = 16, color = 'blue' }: IconProps) {

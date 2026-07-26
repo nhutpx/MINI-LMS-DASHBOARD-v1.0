@@ -1,8 +1,8 @@
 import { Navigate, Outlet } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { useAppSelector } from "../hooks/reduxHooks";
 
 export default function PrivateRoute(){
-    const {isLoggedIn} = useAuth();
+    const isLoggedIn = useAppSelector((state)=>state.auth.isLoggeIn)
 
     if(!isLoggedIn){
         return <Navigate to='/login' replace/>
