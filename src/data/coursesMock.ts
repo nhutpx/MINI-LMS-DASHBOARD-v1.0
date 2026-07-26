@@ -82,3 +82,5 @@ export const coursesMock: Course[] = [
 },
 ]
 
+export const enrolledCourseIds = ['1', '3', '5']
+

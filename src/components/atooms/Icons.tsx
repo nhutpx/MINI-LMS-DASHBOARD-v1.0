@@ -5,9 +5,12 @@ import { FaUser } from "react-icons/fa";
 import { FaUserGraduate } from "react-icons/fa6";
 import { GiDuration } from "react-icons/gi";
 import { CiHeart } from "react-icons/ci";
+import { MdDashboardCustomize } from "react-icons/md";
+import { IoIosLogOut } from "react-icons/io";
 
 interface IconProps {
-  name: 'star' | 'tag' | 'user' | 'user-graduate' | 'duration' | 'heart';
+  name: 'star' | 'tag' | 'user' | 'user-graduate' | 'duration' 
+  | 'heart'|'dashboard'|'logout';
   size?: number;
   color?: string;
 
@@ -20,6 +23,8 @@ const ICONS: Record<IconProps["name"], IconType> = {
   'user-graduate': FaUserGraduate,
   duration: GiDuration,
   heart: CiHeart,
+  dashboard:MdDashboardCustomize,
+  logout:IoIosLogOut,
 };
 
 export default function Icon({ name, size = 16, color = 'blue' }: IconProps) {

@@ -3,12 +3,13 @@ import type { Course } from "../../types/course";
 
 interface CourseGridProps {
     courses: Course[];
+    emptyMessage?:string
 }
 
-export default function CourseGrid({ courses }: CourseGridProps) {
+export default function CourseGrid({ courses, emptyMessage }: CourseGridProps) {
     if (courses.length === 0) {
         return (
-            <p className="py-6 text-center text-slate-500">Không có khóa học nào</p>
+            <p className="py-6 text-center text-slate-500">{emptyMessage='No courses registered.'}</p>
         );
 
     }
