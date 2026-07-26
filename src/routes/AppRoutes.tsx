@@ -9,6 +9,7 @@ import LoginPage from "../pages/LoginPage";
 import NotFoundPage from "../pages/NotFoundPage";
 import CourseDetailPage from "../pages/CourseDetailPage";
 import MyCoursesPage from "../pages/dashboard/MyCoursesPage";
+import PrivateRoute from "../common/PrivateRoute";
 
 export default function AppRoutes() {
     return (
@@ -20,10 +21,13 @@ export default function AppRoutes() {
                 <Route path="login" element={<LoginPage />} />
             </Route>
 
-            <Route path="/dashboard" element={<DashboardLayout />}>
-                <Route index element={<DashboardPage />} />
-                <Route path="my-courses" element={<MyCoursesPage />} />
+            <Route element={<PrivateRoute />}>
+                <Route path="/dashboard" element={<DashboardLayout />}>
+                    <Route index element={<DashboardPage />} />
+                    <Route path="my-courses" element={<MyCoursesPage />} />
+                </Route>
             </Route>
+
             <Route path="*" element={<NotFoundPage />} />
         </Routes>
     )

@@ -11,3 +11,14 @@ export interface Course {
     description: string
     duration: string
 }
+
+export interface User {
+  id: string
+  name: string
+  email: string
+}
+
+interface AuthState {
+  isLoggedIn: boolean
+  user: User | null
+}
