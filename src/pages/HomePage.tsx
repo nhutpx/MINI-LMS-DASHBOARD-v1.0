@@ -1,27 +1,34 @@
 import { useAppSelector } from '../hooks/reduxHooks';
 import CourseGrid from '../components/course/CourseGrid';
+import HeroSection from '../components/home/HeroSection';
+import StatsSection from '../components/home/StatsSection';
+import CtaBanner from '../components/home/CtaBanner';
+import { NavLink } from 'react-router-dom';
 
 export default function HomePage() {
   const courses = useAppSelector((state) => state.courses.items)
   const ppopularCourses = courses.slice(0, 3);
   return (
-    <div className='mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8'>
-      <section className='mb-10 text-center'>
-        <h1 className='text-3xl font-bold text-slate-800 sm:text-4xl'>
-          Learn and Grow with Our Courses
-        </h1>
-        <p className='mx-auto mt-3 max-w-xl text-slate-500'>
-          Mini LMS Dashboard is a modern LMS platform designed to help 
-          learners access hundreds of high-quality courses.
-        </p>
-      </section>
+    <div>
+      <HeroSection />
+      <StatsSection />
 
       <section>
-        <h2 className='mb-4 text-xl font-bold'>
-          Popular Courses
-        </h2>
+        <div className='flex justify-between'>
+          <h2 className='my-10 text-3xl font-bold text-brand-500'>
+            Popular Courses
+          </h2>
+          <NavLink
+            to="/courses"
+            className="inline-flex items-center text-md font-medium
+             text-brand-500 transition hover:text-brand-700">
+            View All
+          </NavLink>
+        </div>
+
         <CourseGrid courses={ppopularCourses} />
       </section>
+      <CtaBanner />
     </div>
   )
 }
