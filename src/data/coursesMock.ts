@@ -84,3 +84,15 @@ export const coursesMock: Course[] = [
 
 export const enrolledCourseIds = ['1', '3', '5']
 
+export function fetchCoursesMock(): Promise<Course[]> {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const shouldFail = Math.random() < 0.1
+      if (shouldFail) {
+        reject(new Error('Không thể tải danh sách khóa học. Vui lòng thử lại.'))
+      } else {
+        resolve(coursesMock)
+      }
+    }, 800)
+  })
+}
