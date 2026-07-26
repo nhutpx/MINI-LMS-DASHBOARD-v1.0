@@ -7,6 +7,7 @@ export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const dispatch = useAppDispatch()
   const navigate = useNavigate();
@@ -23,7 +24,7 @@ export default function LoginPage() {
       setError('Please enter a valid email address.');
       return;
     }
-
+    setIsSubmitting(true)
     dispatch(loginSuccess({ id: '01', name: email.split('@')[0], email }))
     navigate('/dashboard')
   }
@@ -67,9 +68,11 @@ export default function LoginPage() {
 
         <button
           type='submit'
-          className='w-full rounded-lg bg-brand-500 py-3
-        font-semibold text-white hover:bg-brand-600'>
-          Login
+          disabled={isSubmitting || !email.trim() || !password.trim()}
+          className="w-full rounded-lg bg-brand-500 py-3 font-semibold text-white
+           hover:bg-brand-600 disabled:cursor-not-allowed 
+           disabled:opacity-50">
+          {isSubmitting ? ' Logging in...' : 'Login'}
         </button>
 
       </form>

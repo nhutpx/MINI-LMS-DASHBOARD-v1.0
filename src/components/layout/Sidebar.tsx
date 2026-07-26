@@ -11,8 +11,8 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
     }`
 
 export default function Sidebar() {
-    const user=useAppSelector((state)=>state.auth.user)
-     const dispatch = useAppDispatch()
+    const user = useAppSelector((state) => state.auth.user)
+    const dispatch = useAppDispatch()
     const navigate = useNavigate()
 
     const handlelogout = () => {
@@ -25,7 +25,14 @@ export default function Sidebar() {
         border-r border-slate-200 bg-surface-2 p-4">
             <div>
                 <div className="mb-6 px-2">
-                    <p className="text-lg font-bold text-brand-600">LMS</p>
+                    <div className="flex gap-2 justify-between">
+                        <p className="text-lg font-bold text-brand-600">LMS</p>
+                        <button
+                            onClick={handlelogout}
+                            className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-red-500 hover:bg-red-50">
+                            <Icon name="logout" /> Logout
+                        </button>
+                    </div>
                     {user && (
                         <p className="mt-1 text-xs text-slate-400">
                             Hello, {user.name}
@@ -47,12 +54,6 @@ export default function Sidebar() {
                     </NavLink>
                 </nav>
             </div>
-
-            <button
-                onClick={handlelogout}
-                className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-red-500 hover:bg-red-50">
-                <Icon name="logout" /> Đăng xuất
-            </button>
         </aside>
     )
 }
