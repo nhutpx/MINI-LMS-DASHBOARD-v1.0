@@ -1,32 +1,27 @@
-# React + TypeScript + Vite
+# Mini LMS Dashboard v1.0
+Mini LMS Dashboard mô phỏng một hệ thống học trực tuyến đơn giản
+(component, props, state, routing, context, Redux Toolkit). 
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Demo:** [Lindemo](https://minilmsdashboard.netlify.app/)
 
-Currently, two official plugins are available:
+## Tech stack
+- React 18 + TypeScript
+- Vite
+- React Router DOM (nested routing, protected routes)
+- Redux Toolkit (auth, courses, favorites, async thunk)
+- Tailwind CSS v4
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tính năng chính
+- **Public**: Home, danh sách khóa học, chi tiết khóa học (route động `/courses/:id`), Favorites, Login
+- **Private** (cần đăng nhập): Dashboard tổng quan, "Khóa học của tôi", bảo vệ bằng PrivateRoute
+- **Global state**: Favorite courses đồng bộ real-time qua toàn app bằng Redux Toolkit
+- **Data flow**: giả lập fetch bất đồng bộ (loading/success/error state) bằng `createAsyncThunk`
 
-## React Compiler
+## Chạy App
+```bash
+git clone <link-repo>
+npm install
+npm run dev
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+truy cập  vào localhost sau khi un dev: (http://localhost:5173/)
 ```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
