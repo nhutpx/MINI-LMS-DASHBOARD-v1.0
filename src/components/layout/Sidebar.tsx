@@ -42,14 +42,14 @@ export default function Sidebar() {
 
                 <nav className="flex flex-col gap-1">
                     <NavLink to='/dashboard' end className={linkClass}>
-                        <Icon name="dashboard" />Dashboard
+                        <Icon name="dashboard" />Overview
                     </NavLink>
                     <NavLink to='/dashboard/my-courses'
                         className={linkClass}>
                         <Icon name="user-graduate" />My Courses
                     </NavLink>
 
-                    <NavLink to='/dashboard/favorites' className={linkClass}>
+                    <NavLink to='/favorites' className={linkClass}>
                         <Icon name="heart" color="red" size={20} />Favorites
                     </NavLink>
                 </nav>

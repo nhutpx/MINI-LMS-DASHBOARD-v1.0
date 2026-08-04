@@ -26,7 +26,7 @@ export default function Header() {
           <NavLink to="/" end className={navItemClass}>Home</NavLink>
           <NavLink to="/courses" className={navItemClass}>Courses</NavLink>
           <NavLink to="/dashboard" className={navItemClass}>Dashboard</NavLink>
-          <NavLink to="/dashboard/favorites" className={navItemClass}>Favorites</NavLink>
+          <NavLink to="/favorites" className={navItemClass}>Favorites</NavLink>
         </nav>
 
         {isLoggedIn ? (

@@ -19,6 +19,7 @@ export default function AppRoutes() {
                 <Route index element={<HomePage />} />
                 <Route path="courses" element={<CoursesPage />} />
                 <Route path="courses/:id" element={<CourseDetailPage />} />
+                <Route path="favorites" element={<FavoritePage/>}/>
                 <Route path="login" element={<LoginPage />} />
             </Route>
 
@@ -26,7 +27,6 @@ export default function AppRoutes() {
                 <Route path="/dashboard" element={<DashboardLayout />}>
                     <Route index element={<DashboardPage />} />
                     <Route path="my-courses" element={<MyCoursesPage />} />
-                    <Route path="favorites" element={<FavoritePage/>}/>
                 </Route>
             </Route>
 
