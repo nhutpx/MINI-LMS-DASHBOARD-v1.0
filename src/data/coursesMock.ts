@@ -96,3 +96,15 @@ export function fetchCoursesMock(): Promise<Course[]> {
     }, 800)
   })
 }
+
+export const enrolledProgress: Record<string, {
+  progress: number
+  currentModule: string
+  hoursLeft: string
+  hoursSpent: number
+  score: number
+}> = {
+  '1': { progress: 65, currentModule: 'Module 3: Advanced Concepts', hoursLeft: '4h 20m left', hoursSpent: 14, score: 92 },
+  '3': { progress: 32, currentModule: 'Module 4: Advanced Concepts', hoursLeft: '8h 15m left', hoursSpent: 8, score: 88 },
+  '5': { progress: 100, currentModule: 'Completed', hoursLeft: '0h left', hoursSpent: 4, score: 95 },
+}
